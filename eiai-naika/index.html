@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<title>【見本・架空の医院】えいあい内科クリニック（予約ナビつき）</title>
+<title>【見本・架空の医院】えいあい内科クリニック（予約ガイドつき）</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* 見本：架空の医院「えいあい内科クリニック」のホームページに、予約ナビを組みこんだ形。
-   スマホの下の帯「WEB予約」→ 予約ナビが下から開く。予約システムには進まない。 */
+/* 見本：架空の医院「えいあい内科クリニック」のホームページに、予約ガイドを組みこんだ形。
+   スマホの下の帯「WEB予約」→ 予約ガイドが下から開く。予約システムには進まない。 */
 :root{color-scheme:light;--bg:#f6f4ef;--ink:#1d2430;--sub:#5b6575;--card:#fff;--line:#e2ddd2;--navy:#24406b;--navyInk:#fff;--yel:#f2b84b;--ok:#1f8a5b;--off:#8a6d1f;--rest:#6b7280;--bef:#b8611a;--red:#b3261e;--soft:#eaf0f8}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
@@ -69,7 +69,7 @@ footer{margin-top:40px;background:#1d2430;color:#cfd6e0;padding:24px 16px;font-s
 .tab .main{background:var(--navy);color:#fff;font-size:16px}
 .tab svg{width:20px;height:20px}
 @media(min-width:820px){.tab{left:auto;right:20px;bottom:20px;width:380px;border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px rgb(20 30 50/.15)}}
-/* 予約ナビ（下から開くシート） */
+/* 予約ガイド（下から開くシート） */
 .sheet{position:fixed;inset:0;z-index:50;background:rgb(15 20 30/.45);display:none;align-items:flex-end;justify-content:center}
 .sheet.open{display:flex}
 .pane{background:var(--card);width:100%;max-width:480px;height:min(94dvh,860px);border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden;animation:up .25s ease}
@@ -124,7 +124,7 @@ footer{margin-top:40px;background:#1d2430;color:#cfd6e0;padding:24px 16px;font-s
 </style>
 </head>
 <body>
-<div class="demo"><b>見本です。</b>架空の医院のホームページで、実在の医院・予約システムではありません。電話・予約は動きません。<br>予約ナビの入口を見せるための、簡単な見本のホームページです。ホームページそのものの作り方は、連載の別の回「何も知らないClaudeに、30分で頼んだクリニックのホームページ」で書いています。</div>
+<div class="demo"><b>見本です。</b>架空の医院のホームページで、実在の医院・予約システムではありません。電話・予約は動きません。<br>予約ガイドの入口を見せるための、簡単な見本のホームページです。ホームページそのものの作り方は、連載の別の回「何も知らないClaudeに、30分で頼んだクリニックのホームページ」で書いています。</div>
 <header><div class="hd">
   <a class="logo" href="#top"><i>えい</i><span><b>えいあい内科クリニック</b><small>（見本）内科・健康診断・予防接種</small></span></a>
   <nav class="pc"><a href="#care">診療内容</a><a href="#hours">診療時間</a><a href="#access">アクセス</a></nav>
@@ -141,7 +141,7 @@ footer{margin-top:40px;background:#1d2430;color:#cfd6e0;padding:24px 16px;font-s
     <div class="k">きょうの診療</div>
     <div class="st"><i></i><span id="nowT">いま診療しています</span></div>
     <p class="n" id="nowN">午前 9:00〜12:00 ／ 午後 16:00〜19:00（見本）</p>
-    <button class="b" type="button" data-open>WEB予約（予約ナビ）</button>
+    <button class="b" type="button" data-open>WEB予約（予約ガイド）</button>
     <div class="sw" id="sw">見本の切りかえ：
       <button type="button" data-s="open" aria-pressed="true">診療中</button>
       <button type="button" data-s="before" aria-pressed="false">受付前</button>
@@ -156,7 +156,7 @@ footer{margin-top:40px;background:#1d2430;color:#cfd6e0;padding:24px 16px;font-s
   <div class="cards">
     <div class="card"><h3>一般内科</h3><p>発熱、せき、腹痛、めまいなど、体の不調のご相談。</p></div>
     <div class="card"><h3>生活習慣病</h3><p>高血圧・糖尿病・脂質異常症などの、定期的な通院。</p></div>
-    <div class="card"><h3>専門の検査A・B</h3><p>見本のため、検査名はふせています。予約ナビから予約できます。</p></div>
+    <div class="card"><h3>専門の検査A・B</h3><p>見本のため、検査名はふせています。予約ガイドから予約できます。</p></div>
     <div class="card"><h3>健康診断・予防接種</h3><p>市の健診、会社の健診、各種ワクチン。</p></div>
   </div>
 </section>
@@ -190,9 +190,9 @@ footer{margin-top:40px;background:#1d2430;color:#cfd6e0;padding:24px 16px;font-s
   <a href="#access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>アクセス</a>
 </div>
 
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="予約ナビ">
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="予約ガイド">
   <div class="pane">
-    <div class="bar"><button id="bk" type="button">‹ 戻る</button><b>予約ナビ</b><button id="cl" type="button">閉じる ×</button></div>
+    <div class="bar"><button id="bk" type="button">‹ 戻る</button><b>予約ガイド</b><button id="cl" type="button">閉じる ×</button></div>
     <div class="clinic">えいあい内科クリニック（見本）</div>
     <div id="app"></div>
     <div class="mark">見本です。実在の医院・予約システムではありません</div>
