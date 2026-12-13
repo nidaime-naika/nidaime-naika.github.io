@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>【見本・架空の医院】予約ナビの見本</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: やさしく、迷わせない。受付の人が横で案内してくれる感じ
+   IDEA: 診察券と同じ大きさの「案内カード」を1枚ずつめくっていく
+   PICTURE: スマホの画面そのもの（押して動く見本）
+   COLOUR and TYPE: 紺 #24406b を主に、受付の札のような山吹 #f2b84b を差し色。丸ゴシックで見出し
+   LAYOUT: 中央にスマホ、横（狭い画面では下）に見本の切りかえ */
+:root{color-scheme:light dark;--bg:light-dark(#eef1f5,#12161d);--ink:light-dark(#1d2430,#e8ecf2);--sub:light-dark(#5b6575,#a7b0bf);--card:light-dark(#ffffff,#1d2430);--line:light-dark(#d9dee6,#2e3746);--navy:light-dark(#24406b,#8fb1e6);--navyInk:light-dark(#ffffff,#0f1520);--yel:#f2b84b;--ok:light-dark(#1f8a5b,#5fd19a);--off:light-dark(#8a6d1f,#e6c36a);--rest:light-dark(#6b7280,#9aa3b2);--bef:light-dark(#b8611a,#f0a868);--red:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,400px) minmax(0,280px);gap:32px;justify-content:center;align-items:start;padding:28px max(4vw,12px) 40px}
+@media(max-width:760px){.wrap{grid-template-columns:minmax(0,420px)}}
+.phone{background:var(--card);border-radius:34px;border:10px solid light-dark(#1d2430,#05070a);box-shadow:0 18px 40px rgb(20 30 50/.18);overflow:hidden;min-height:760px;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:var(--navy);color:var(--navyInk)}
+.bar b{font:700 15px "Zen Maru Gothic",sans-serif;text-align:center;flex:1}
+.bar button{background:transparent;border:1.5px solid currentColor;border-radius:999px;min-height:40px;padding:0 14px;font-size:14px;font-weight:700;cursor:pointer;color:inherit}
+.bar button[hidden]{visibility:hidden;display:block}
+.clinic{font-size:12px;color:var(--sub);text-align:center;padding:8px 12px 0}
+#app{flex:1;display:flex;flex-direction:column}
+.screen{padding:16px 16px 20px;flex:1;display:flex;flex-direction:column;gap:12px;animation:in .25s ease}
+@keyframes in{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+.q{font:700 22px/1.35 "Zen Maru Gothic",sans-serif;margin:4px 0 2px;text-wrap:balance}
+.hint{font-size:14px;color:var(--sub);margin:0}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;min-height:60px;cursor:pointer;font-size:17px;font-weight:700}
+.opt small{font-size:13px;font-weight:400;color:var(--sub)}
+.opt:hover,.opt:focus-visible{border-color:var(--navy);outline:none}
+.opt.today{border-width:3px}
+.opt.today .st{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;padding:2px 10px;border-radius:999px;margin-top:4px}
+.opt.today .st i{width:10px;height:10px;border-radius:50%;background:currentColor}
+.opt.s-open{border-color:var(--ok)}.s-open .st{color:var(--ok);background:light-dark(#e3f4ec,#173327)}
+.opt.s-off{border-color:var(--off)}.s-off .st{color:var(--off);background:light-dark(#fbf1d8,#33290f)}
+.opt.s-rest{border-color:var(--rest);opacity:.85}.s-rest .st{color:var(--rest);background:light-dark(#eef0f3,#262c36)}
+.sep{font-size:13px;color:var(--sub);text-align:center;margin:6px 0 0;display:flex;align-items:center;gap:8px}
+.sep::before,.sep::after{content:"";flex:1;border-top:1px dashed var(--line)}
+.sos{border:2px solid var(--red);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.5;color:var(--red);background:light-dark(#fdeceb,#2a1514)}
+.sos b{display:block;font-size:15px}
+.back2{margin-top:8px;background:transparent;border:2px solid var(--line);border-radius:999px;min-height:48px;font-weight:700;cursor:pointer}
+.search{border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
+.search label{font-size:14px;font-weight:700;display:block;margin-bottom:6px}
+.search input{width:100%;font-size:16px;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.search input:focus-visible{outline:none;border-color:var(--navy)}
+.cand{margin-top:10px;border:2px solid var(--yel);border-radius:14px;padding:12px;background:light-dark(#fff8e8,#2b2412)}
+.cand p{margin:0 0 8px;font-size:15px}
+.row{display:flex;gap:8px}.row button{flex:1;min-height:44px;border-radius:999px;font-weight:700;cursor:pointer;border:2px solid var(--navy)}
+.yes{background:var(--navy);color:var(--navyInk)}.no{background:transparent}
+.goal{border:3px solid var(--yel);border-radius:18px;padding:16px;background:light-dark(#fffaf0,#231f15)}
+.goal .k{font-size:13px;color:var(--sub)}
+.goal .m{font:700 21px/1.4 "Zen Maru Gothic",sans-serif;margin:2px 0 6px}
+.go{width:100%;min-height:54px;border:0;border-radius:999px;background:var(--navy);color:var(--navyInk);font-size:17px;font-weight:700;cursor:pointer}
+.toast{font-size:14px;color:var(--sub);text-align:center;min-height:1.6em}
+.tel{font-size:13px;color:var(--sub);text-align:center;margin:8px 0 0}
+.opt.s-before{border-color:var(--bef)}.s-before .st{color:var(--bef);background:light-dark(#fdeedd,#33220f)}
+.mark{font-size:12px;color:var(--sub);text-align:center;padding:8px 12px 14px;border-top:1px solid var(--line)}
+</style>
+<div class="wrap">
+<div class="phone" aria-live="polite">
+  <div class="bar"><button id="bk" type="button">‹ 戻る</button><b>予約ナビ</b><button id="cl" type="button">閉じる ×</button></div>
+  <div class="clinic">えいあい内科クリニック（見本）</div>
+  <div id="app"></div>
+  <div class="mark">見本です。実在の医院・予約システムではありません</div>
+</div>
+
+<style>
+.panel{background:var(--card);border-radius:18px;padding:18px;border:1px solid var(--line);position:sticky;top:20px}
+.panel h2{font:700 18px "Zen Maru Gothic",sans-serif;margin:0 0 6px}
+.panel p{font-size:14px;color:var(--sub);margin:0 0 12px}
+.seg{display:grid;gap:8px}
+.seg button{min-height:44px;border-radius:12px;border:2px solid var(--line);background:transparent;cursor:pointer;font-weight:700;text-align:left;padding:0 12px}
+.seg button[aria-pressed=true]{border-color:var(--navy);background:light-dark(#e8eef8,#1f2b3f)}
+.trail{margin-top:14px;font-size:13px;color:var(--sub)}
+.trail ol{margin:6px 0 0;padding-left:1.4em}
+</style>
+<aside class="panel">
+  <h2>見本の切りかえ</h2>
+  <p>「きょう」のカードは、時間によって色とことばが変わります。ここで切りかえて見られます。</p>
+  <div class="seg" id="seg">
+    <button type="button" data-s="open" aria-pressed="true">診療している時間</button>
+    <button type="button" data-s="before" aria-pressed="false">受付の前（朝・昼休み）</button>
+    <button type="button" data-s="off" aria-pressed="false">受付が終わったあと</button>
+    <button type="button" data-s="rest" aria-pressed="false">休診日（祝日・臨時休診も）</button>
+  </div>
+  <div class="trail">選んだ道すじ<ol id="trail"><li>（まだありません）</li></ol></div>
+</aside>
+</div>
+
+<script>
+{
+const ST={open:{t:'いま診療しています',c:'s-open'},before:{t:'受付の前です',c:'s-before',n:'受付は 8:30 から（見本）'},off:{t:'きょうの受付は終わりました',c:'s-off',n:'次の診療日：あす'},rest:{t:'きょうはお休みです',c:'s-rest',n:'次の診療日：あさって'}};
+let status='open',hist=[],trail=[];
+const SOS='<div class="sos"><b>強い症状のときは、予約をしないでください</b>強い胸の痛み、息苦しさ、意識がおかしい などは、お電話（000-0000-0000）を。診療時間の外や急ぐときは、救急車（119番）を。</div>';
+const G=(m,n)=>({goal:m,note:n||''});
+const F={
+ start:{q:'受診したいのは、いつですか',build:()=>{
+   const s=ST[status];
+   return `<button class="opt today ${s.c}" data-go="${status==='open'||status==='before'?'today':'restToday'}" data-l="きょう">きょう<span class="st"><i></i>${s.t}</span>${s.n?`<small>${s.n}</small>`:''}</button>`+
+   `<button class="opt" data-go="later" data-l="あす以降">あす以降<small>日にちと時間帯を選んで予約します</small></button>`+SOS+
+   `<div class="search"><label for="kw">ことばで探す</label><input id="kw" placeholder="例：インフルエンザ、健康診断" autocomplete="off"><div id="cand"></div></div>`;}},
+ restToday:{q:'きょうは受付ができません',hint:'休診日や受付時間の外は、あす以降の予約をご利用ください。',opts:[['あす以降の予約へ','later']]},
+ today:{q:'定期的に通院していますか',hint:'きょうは順番受付です。時間の予約は前日までです。',sos:1,opts:[['はい、定期的に通院しています','G:当日順番受付（定期受診の方）'],['いいえ（それ以外のすべての方）','G:当日順番受付（一般）']]},
+ later:{q:'どのような受診ですか',opts:[['症状がある','sym','発熱・腹痛・めまい など'],'—症状がない方はこちら—',['専門の検査Aの予約・相談','exA'],['専門の検査Bの相談','G:専門の検査Bの相談の予約'],['健診で異常を指摘された','hist'],['ワクチン','vac'],['健康診断を受けたい','chk'],['どれにも当てはまらない','none']]},
+ sym:{q:'発熱はありますか',opts:[['発熱がある','G:発熱の方の予約'],['発熱はない','hist']]},
+ exA:{q:'どれにしますか',opts:[['検査の予約（種類1）','G:専門の検査A（種類1）の予約'],['検査の予約（種類2）','G:専門の検査A（種類2）の予約'],['検査の前の診察','G:検査の前の診察の予約']]},
+ vac:{q:'どのワクチンですか',hint:'名前を選ぶと、そのワクチンの予約へ進みます。',opts:[['インフルエンザ','G:インフルエンザワクチンの予約'],['新型コロナ','G:新型コロナワクチンの予約'],['肺炎球菌','G:肺炎球菌ワクチンの予約'],['帯状疱疹','G:帯状疱疹ワクチンの予約'],['上のどれでもない（その他）','G:その他のワクチンの予約']]},
+ chk:{q:'どの健康診断ですか',opts:[['市の特定健診・後期高齢者健診','G:市の健診の予約'],['会社の健診・雇入れ時の健診','G:会社の健診の予約'],['そのほかの健診','G:そのほかの健診の予約']]},
+ none:{q:'だいじょうぶです',hint:'こまかい内容は、予約のときの問診に書いていただければ伝わります。難しく考えずに進んでください。',opts:[['次へ進む','hist']]},
+ hist:{q:'前回の受診はいつですか',opts:[['はじめて、または1年以上受診していない','G:初診・久しぶりの方の予約'],['定期的に通院している','doc']]},
+ doc:{q:'担当の医師を選んでください',opts:[['医師A','G:医師Aの再診の予約'],['医師B','G:医師Bの再診の予約'],['決まっていない・分からない','G:初診・久しぶりの方の予約']]}
+};
+const KW=[[/インフル/,'インフルエンザワクチンの予約'],[/コロナ/,'新型コロナワクチンの予約'],[/帯状|ほうしん/,'帯状疱疹ワクチンの予約'],[/肺炎/,'肺炎球菌ワクチンの予約'],[/健診|健康診断|けんしん/,'市の健診の予約'],[/熱|発熱/,'発熱の方の予約']];
+const app=document.getElementById('app'),bk=document.getElementById('bk');
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+  const cur=hist[hist.length-1]||'start';bk.hidden=!hist.length;
+  let h='';
+  if(typeof cur==='object'){
+    h=`<p class="q">この予約へ進みます</p><div class="goal"><div class="k">予約のメニュー</div><div class="m">${esc(cur.goal)}</div><p class="hint">次の画面で、日にちと時間帯を選びます。空きがないときは、お電話か、一度受診してご相談ください。</p></div><button class="go" id="go" type="button">予約のページを開く</button><div class="toast" id="toast"></div>`;
+  }else{
+    const n=F[cur];h=`<p class="q">${n.q}</p>`+(n.hint?`<p class="hint">${n.hint}</p>`:'');
+    if(n.build)h+=n.build();
+    else{
+      h+=n.opts.map(o=>typeof o==='string'?`<div class="sep">${o.replace(/—/g,'')}</div>`:`<button class="opt" data-go="${esc(o[1])}" data-l="${esc(o[0])}">${esc(o[0])}${o[2]?`<small>${esc(o[2])}</small>`:''}</button>`).join('');if(n.sos)h+=SOS;}
+    if(hist.length)h+=`<button class="back2" type="button" data-back>前の質問に戻る</button>`;
+  }
+  app.innerHTML=`<div class="screen">${h}<p class="tel">迷ったときや急ぎのときは、お電話か窓口でご相談ください</p></div>`;
+  document.getElementById('trail').innerHTML=trail.length?trail.map(t=>`<li>${esc(t)}</li>`).join(''):'<li>（まだありません）</li>';
+}
+function go(to,label){
+  trail.push(label);
+  if(to.startsWith('G:'))hist.push(G(to.slice(2)));else hist.push(to);
+  render();
+}
+app.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.go)return go(b.dataset.go,b.dataset.l);
+  if(b.hasAttribute('data-back')){hist.pop();trail.pop();return render();}
+  if(b.id==='go'){document.getElementById('toast').textContent='見本のため、予約システムには進みません';}
+  if(b.dataset.yes){go('G:'+b.dataset.yes,'ことばで探す：'+b.dataset.yes);}
+  if(b.dataset.no!==undefined){document.getElementById('cand').innerHTML='';document.getElementById('kw').value='';}
+});
+app.addEventListener('input',e=>{
+  if(e.target.id!=='kw')return;
+  const v=e.target.value.trim(),hit=v&&KW.find(k=>k[0].test(v)),c=document.getElementById('cand');
+  c.innerHTML=!v?'':hit?`<div class="cand"><p>「${esc(hit[1])}」で合っていますか</p><div class="row"><button class="yes" type="button" data-yes="${esc(hit[1])}">はい</button><button class="no" type="button" data-no>いいえ</button></div></div>`
+   :`<div class="cand"><p>見つかりませんでした。上の質問から選んでください。</p></div>`;
+});
+bk.addEventListener('click',()=>{hist.pop();trail.pop();render();});
+document.getElementById('cl').addEventListener('click',()=>{hist=[];trail=[];render();});
+document.getElementById('seg').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;status=b.dataset.s;
+  for(const x of document.querySelectorAll('#seg button'))x.setAttribute('aria-pressed',x===b);
+  hist=[];trail=[];render();
+});
+render();
+}
+</script>
+</body>
+</html>
