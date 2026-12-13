@@ -102,7 +102,7 @@ button{font:inherit;color:inherit}
 {
 const ST={open:{t:'いま診療しています',c:'s-open'},before:{t:'受付の前です',c:'s-before',n:'受付は 8:30 から（見本）'},off:{t:'きょうの受付は終わりました',c:'s-off',n:'次の診療日：あす'},rest:{t:'きょうはお休みです',c:'s-rest',n:'次の診療日：あさって'}};
 let status='open',hist=[],trail=[];
-const SOS='<div class="sos"><b>強い症状のときは、予約をしないでください</b>強い胸の痛み、息苦しさ、意識がおかしい などは、お電話（000-0000-0000）を。診療時間の外や急ぐときは、救急車（119番）を。</div>';
+const SOS='<div class="sos"><b>命に関わるおそれがあるときは、予約をせず救急車（119番）を</b>強い胸の痛み、息苦しさ、意識がおかしい などのときは、ためらわず119番へ。急ぐかどうか迷うときは、お電話（000-0000-0000）でご相談ください。診療時間の外は、地域の救急相談の窓口へ。</div>';
 const G=(m,n)=>({goal:m,note:n||''});
 const F={
  start:{q:'受診したいのは、いつですか',build:()=>{
@@ -136,7 +136,7 @@ function render(){
       h+=n.opts.map(o=>typeof o==='string'?`<div class="sep">${o.replace(/—/g,'')}</div>`:`<button class="opt" data-go="${esc(o[1])}" data-l="${esc(o[0])}">${esc(o[0])}${o[2]?`<small>${esc(o[2])}</small>`:''}</button>`).join('');if(n.sos)h+=SOS;}
     if(hist.length)h+=`<button class="back2" type="button" data-back>前の質問に戻る</button>`;
   }
-  app.innerHTML=`<div class="screen">${h}<p class="tel">迷ったときや急ぎのときは、お電話か窓口でご相談ください</p></div>`;
+  app.innerHTML=`<div class="screen">${h}<p class="tel">迷ったときは、お電話か窓口でご相談ください</p></div>`;
   document.getElementById('trail').innerHTML=trail.length?trail.map(t=>`<li>${esc(t)}</li>`).join(''):'<li>（まだありません）</li>';
 }
 function go(to,label){
