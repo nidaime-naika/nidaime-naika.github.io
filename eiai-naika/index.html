@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>【見本・架空の医院】えいあい内科クリニック（予約ナビつき）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* 見本：架空の医院「えいあい内科クリニック」のホームページに、予約ナビを組みこんだ形。
+   スマホの下の帯「WEB予約」→ 予約ナビが下から開く。予約システムには進まない。 */
+:root{color-scheme:light;--bg:#f6f4ef;--ink:#1d2430;--sub:#5b6575;--card:#fff;--line:#e2ddd2;--navy:#24406b;--navyInk:#fff;--yel:#f2b84b;--ok:#1f8a5b;--off:#8a6d1f;--rest:#6b7280;--bef:#b8611a;--red:#b3261e;--soft:#eaf0f8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+button{font:inherit;color:inherit}
+a{color:var(--navy)}
+h1,h2,h3{font-family:"Zen Maru Gothic",sans-serif;line-height:1.35;margin:0}
+.demo{background:#1d2430;color:#fff;font-size:12.5px;text-align:center;padding:6px 10px}
+.demo b{color:var(--yel)}
+header{position:sticky;top:0;z-index:20;background:rgb(255 255 255/.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd{max-width:1080px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo i{width:36px;height:36px;border-radius:12px;background:var(--navy);display:grid;place-items:center;color:#fff;font:700 15px "Zen Maru Gothic";font-style:normal}
+.logo b{font:700 17px "Zen Maru Gothic"}
+.logo small{display:block;font-size:11px;color:var(--sub);line-height:1.2}
+nav.pc{margin-left:auto;display:flex;gap:18px;font-size:14px}
+nav.pc a{text-decoration:none;color:var(--ink)}
+.hdbtn{margin-left:8px;background:var(--navy);color:#fff;border:0;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer}
+@media(max-width:820px){nav.pc,.hdbtn{display:none}}
+.hero{max-width:1080px;margin:auto;padding:28px 16px 8px;display:grid;gap:20px}
+@media(min-width:820px){.hero{grid-template-columns:1.2fr 1fr;align-items:center;padding-top:48px}}
+.hero h1{font-size:clamp(26px,6vw,40px);text-wrap:balance;word-break:keep-all}
+.hero p{color:var(--sub);margin:10px 0 0}
+.now{background:var(--card);border-radius:20px;border:3px solid var(--ok);padding:16px 18px;box-shadow:0 10px 24px rgb(30 40 60/.08)}
+.now .k{font-size:13px;color:var(--sub)}
+.now .st{display:inline-flex;align-items:center;gap:8px;font:700 20px "Zen Maru Gothic";margin:2px 0}
+.now .st{background:none!important;padding:0!important}
+.now .st i{width:12px;height:12px;border-radius:50%;background:currentColor}
+.now .n{font-size:14px;color:var(--sub);margin:0}
+.now .b{margin-top:12px;width:100%;min-height:52px;border:0;border-radius:999px;background:var(--navy);color:#fff;font-size:17px;font-weight:700;cursor:pointer}
+.now.s-open{border-color:var(--ok)}.now.s-open .st{color:var(--ok)}
+.now.s-before{border-color:var(--bef)}.now.s-before .st{color:var(--bef)}
+.now.s-off{border-color:var(--off)}.now.s-off .st{color:var(--off)}
+.now.s-rest{border-color:var(--rest)}.now.s-rest .st{color:var(--rest)}
+.sw{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;font-size:12px;color:var(--sub);align-items:center}
+.sw button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;cursor:pointer;font-size:12px}
+.sw button[aria-pressed=true]{border-color:var(--navy);background:var(--soft);font-weight:700}
+section{max-width:1080px;margin:auto;padding:36px 16px 8px}
+section h2{font-size:24px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+section h2::before{content:"";width:6px;height:24px;border-radius:3px;background:var(--yel)}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.card h3{font-size:18px;margin-bottom:4px}
+.card p{margin:0;font-size:14.5px;color:var(--sub)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:16px;overflow:hidden;font-size:14px;text-align:center}
+th,td{padding:10px 4px;border-bottom:1px solid var(--line)}
+thead th{background:var(--navy);color:#fff;font-weight:700}
+tbody th{font-weight:700;white-space:nowrap}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--rest)}
+.memo{font-size:13px;color:var(--sub);margin:8px 2px 0}
+.acc{display:grid;gap:12px}@media(min-width:820px){.acc{grid-template-columns:1fr 1fr}}
+.map{background:repeating-linear-gradient(45deg,#e9e4d8 0 12px,#efeadf 12px 24px);border-radius:18px;min-height:180px;display:grid;place-items:center;color:var(--sub);font-size:14px}
+footer{margin-top:40px;background:#1d2430;color:#cfd6e0;padding:24px 16px;font-size:13px;text-align:center}
+/* 下の帯 */
+.tab{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px;padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+.tab a,.tab button{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:52px;border-radius:14px;text-decoration:none;font-size:12px;font-weight:700;color:var(--ink);background:var(--bg);border:0;cursor:pointer}
+.tab .main{background:var(--navy);color:#fff;font-size:16px}
+.tab svg{width:20px;height:20px}
+@media(min-width:820px){.tab{left:auto;right:20px;bottom:20px;width:380px;border:1px solid var(--line);border-radius:20px;box-shadow:0 10px 30px rgb(20 30 50/.15)}}
+/* 予約ナビ（下から開くシート） */
+.sheet{position:fixed;inset:0;z-index:50;background:rgb(15 20 30/.45);display:none;align-items:flex-end;justify-content:center}
+.sheet.open{display:flex}
+.pane{background:var(--card);width:100%;max-width:480px;height:min(94dvh,860px);border-radius:22px 22px 0 0;display:flex;flex-direction:column;overflow:hidden;animation:up .25s ease}
+@media(min-width:820px){.sheet{align-items:center}.pane{border-radius:22px}}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:var(--navy);color:#fff;flex:none}
+.bar b{font:700 15px "Zen Maru Gothic";text-align:center;flex:1}
+.bar button{background:transparent;border:1.5px solid currentColor;border-radius:999px;min-height:40px;padding:0 14px;font-size:14px;font-weight:700;cursor:pointer;color:inherit}
+.bar button[hidden]{visibility:hidden;display:block}
+.clinic{font-size:12px;color:var(--sub);text-align:center;padding:8px 12px 0;flex:none}
+#app{flex:1;overflow:auto;display:flex;flex-direction:column}
+.screen{padding:16px 16px 20px;flex:1;display:flex;flex-direction:column;gap:12px;animation:in .22s ease}
+@keyframes in{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+.q{font:700 22px/1.35 "Zen Maru Gothic";margin:4px 0 2px}
+.hint{font-size:14px;color:var(--sub);margin:0}
+.opt{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;min-height:60px;cursor:pointer;font-size:17px;font-weight:700}
+.opt small{font-size:13px;font-weight:400;color:var(--sub)}
+.opt:hover,.opt:focus-visible{border-color:var(--navy);outline:none}
+.opt.today{border-width:3px}
+.opt.today .st{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;padding:2px 10px;border-radius:999px;margin-top:4px}
+.opt.today .st i{width:10px;height:10px;border-radius:50%;background:currentColor}
+.opt.s-open{border-color:var(--ok)}.s-open .st{color:var(--ok);background:#e3f4ec}
+.opt.s-before{border-color:var(--bef)}.s-before .st{color:var(--bef);background:#fdeedd}
+.opt.s-off{border-color:var(--off)}.s-off .st{color:var(--off);background:#fbf1d8}
+.opt.s-rest{border-color:var(--rest);opacity:.85}.s-rest .st{color:var(--rest);background:#eef0f3}
+.sep{font-size:13px;color:var(--sub);display:flex;align-items:center;gap:8px;margin:6px 0 0}
+.sep::before,.sep::after{content:"";flex:1;border-top:1px dashed var(--line)}
+.sos{border:2px solid var(--red);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.5;color:var(--red);background:#fdeceb}
+.sos b{display:block;font-size:15px}
+.back2{margin-top:8px;background:transparent;border:2px solid var(--line);border-radius:999px;min-height:48px;font-weight:700;cursor:pointer}
+.search{border-top:1px solid var(--line);padding-top:12px;margin-top:auto}
+.search label{font-size:14px;font-weight:700;display:block;margin-bottom:6px}
+.search input{width:100%;font-size:16px;padding:12px 14px;border-radius:12px;border:2px solid var(--line)}
+.cand{margin-top:10px;border:2px solid var(--yel);border-radius:14px;padding:12px;background:#fff8e8}
+.cand p{margin:0 0 8px;font-size:15px}
+.row{display:flex;gap:8px}.row button{flex:1;min-height:44px;border-radius:999px;font-weight:700;cursor:pointer;border:2px solid var(--navy)}
+.yes{background:var(--navy);color:#fff}.nob{background:transparent}
+.goal{border:3px solid var(--yel);border-radius:18px;padding:16px;background:#fffaf0}
+.goal .k{font-size:13px;color:var(--sub)}
+.goal .m{font:700 21px/1.4 "Zen Maru Gothic";margin:2px 0 6px}
+.chk{border:2px solid var(--red);border-radius:14px;padding:12px;background:#fdeceb}
+.chk .t{font-weight:700;color:var(--red);font-size:15px;margin:0 0 6px}
+.chk ul{margin:0 0 8px;padding-left:1.2em;font-size:14px;line-height:1.6}
+.chk label{display:flex;gap:8px;align-items:center;font-weight:700;font-size:15px;min-height:44px;cursor:pointer}
+.chk input{width:22px;height:22px}
+.go{width:100%;min-height:54px;border:0;border-radius:999px;background:var(--navy);color:#fff;font-size:17px;font-weight:700;cursor:pointer}
+.go:disabled{opacity:.4;cursor:not-allowed}
+.toast{font-size:14px;color:var(--sub);text-align:center;min-height:1.6em}
+.tel{font-size:13px;color:var(--sub);text-align:center;margin:8px 0 0}
+.mark{font-size:12px;color:var(--sub);text-align:center;padding:8px 12px;border-top:1px solid var(--line);flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="demo"><b>見本です。</b>架空の医院のホームページで、実在の医院・予約システムではありません。電話・予約は動きません。<br>予約ナビの入口を見せるための、簡単な見本のホームページです。ホームページそのものの作り方は、連載の別の回「何も知らないClaudeに、30分で頼んだクリニックのホームページ」で書いています。</div>
+<header><div class="hd">
+  <a class="logo" href="#top"><i>えい</i><span><b>えいあい内科クリニック</b><small>（見本）内科・健康診断・予防接種</small></span></a>
+  <nav class="pc"><a href="#care">診療内容</a><a href="#hours">診療時間</a><a href="#access">アクセス</a></nav>
+  <button class="hdbtn" type="button" data-open>WEB予約</button>
+</div></header>
+
+<main id="top">
+<div class="hero">
+  <div>
+    <h1>まちの、かかりつけの内科です。</h1>
+    <p>かぜや生活習慣病から、健康診断・予防接種まで。どの予約を選べばよいか迷ったら、下の「WEB予約」から、いくつかの質問に答えてください。</p>
+  </div>
+  <div class="now s-open" id="now">
+    <div class="k">きょうの診療</div>
+    <div class="st"><i></i><span id="nowT">いま診療しています</span></div>
+    <p class="n" id="nowN">午前 9:00〜12:00 ／ 午後 16:00〜19:00（見本）</p>
+    <button class="b" type="button" data-open>WEB予約（予約ナビ）</button>
+    <div class="sw" id="sw">見本の切りかえ：
+      <button type="button" data-s="open" aria-pressed="true">診療中</button>
+      <button type="button" data-s="before" aria-pressed="false">受付前</button>
+      <button type="button" data-s="off" aria-pressed="false">受付終了</button>
+      <button type="button" data-s="rest" aria-pressed="false">休診日</button>
+    </div>
+  </div>
+</div>
+
+<section id="care">
+  <h2>診療内容</h2>
+  <div class="cards">
+    <div class="card"><h3>一般内科</h3><p>発熱、せき、腹痛、めまいなど、体の不調のご相談。</p></div>
+    <div class="card"><h3>生活習慣病</h3><p>高血圧・糖尿病・脂質異常症などの、定期的な通院。</p></div>
+    <div class="card"><h3>専門の検査A・B</h3><p>見本のため、検査名はふせています。予約ナビから予約できます。</p></div>
+    <div class="card"><h3>健康診断・予防接種</h3><p>市の健診、会社の健診、各種ワクチン。</p></div>
+  </div>
+</section>
+
+<section id="hours">
+  <h2>診療時間</h2>
+  <table>
+    <thead><tr><th></th><th>月</th><th>火</th><th>水</th><th>木</th><th>金</th><th>土</th><th>日祝</th></tr></thead>
+    <tbody>
+      <tr><th>9:00〜12:00</th><td class="ok">●</td><td class="ok">●</td><td class="ok">●</td><td class="ok">●</td><td class="ok">●</td><td class="ok">●</td><td class="no">－</td></tr>
+      <tr><th>16:00〜19:00</th><td class="ok">●</td><td class="ok">●</td><td class="ok">●</td><td class="no">－</td><td class="ok">●</td><td class="no">－</td><td class="no">－</td></tr>
+    </tbody>
+  </table>
+  <p class="memo">当日は順番受付です。時間を決めた予約は前日までです（見本）。</p>
+</section>
+
+<section id="access">
+  <h2>アクセス</h2>
+  <div class="acc">
+    <div class="card"><h3>えいあい内科クリニック（見本）</h3><p>愛知県〇〇市〇〇町0-0-0（架空の住所）<br>駐車場 00台（見本）<br>電話 000-0000-0000（見本・つながりません）</p></div>
+    <div class="map">地図（見本のため表示していません）</div>
+  </div>
+</section>
+</main>
+
+<footer>えいあい内科クリニック（見本）｜note連載「愛知の2代目内科開業医」の見本ページです</footer>
+
+<div class="tab" role="navigation" aria-label="いつも出ているメニュー">
+  <a href="#" onclick="return false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>電話</a>
+  <button class="main" type="button" data-open>WEB予約</button>
+  <a href="#access"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>アクセス</a>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="予約ナビ">
+  <div class="pane">
+    <div class="bar"><button id="bk" type="button">‹ 戻る</button><b>予約ナビ</b><button id="cl" type="button">閉じる ×</button></div>
+    <div class="clinic">えいあい内科クリニック（見本）</div>
+    <div id="app"></div>
+    <div class="mark">見本です。実在の医院・予約システムではありません</div>
+  </div>
+</div>
+
+<script>
+{
+const ST={open:{t:'いま診療しています',c:'s-open',n:'午前 9:00〜12:00 ／ 午後 16:00〜19:00（見本）'},before:{t:'受付の前です',c:'s-before',n:'受付は 16:00 から（見本）'},off:{t:'きょうの受付は終わりました',c:'s-off',n:'次の診療日：あす（見本）'},rest:{t:'きょうはお休みです',c:'s-rest',n:'次の診療日：あさって（見本）'}};
+let status='open',hist=[];
+const SOS='<div class="sos"><b>命に関わるおそれがあるときは、予約をせず救急車（119番）を</b>強い胸の痛み、息苦しさ、意識がおかしい などのときは、ためらわず119番へ。急ぐかどうか迷うときは、お電話（000-0000-0000）でご相談ください。診療時間の外は、地域の救急相談の窓口へ。</div>';
+const F={
+ start:{q:'受診したいのは、いつですか',build:()=>{const s=ST[status];
+   return `<button class="opt today ${s.c}" data-go="${status==='open'||status==='before'?'today':'restToday'}">きょう<span class="st"><i></i>${s.t}</span>${status!=='open'?`<small>${s.n}</small>`:''}</button>`+
+   `<button class="opt" data-go="later">あす以降<small>日にちと時間帯を選んで予約します</small></button>`+SOS+
+   `<div class="search"><label for="kw">ことばで探す</label><input id="kw" placeholder="例：インフルエンザ、健康診断" autocomplete="off"><div id="cand"></div></div>`;}},
+ restToday:{q:'きょうは受付ができません',hint:'休診日や受付時間の外は、あす以降の予約をご利用ください。',opts:[['あす以降の予約へ','later']]},
+ today:{q:'定期的に通院していますか',hint:'きょうは順番受付です。時間の予約は前日までです。',sos:1,opts:[['はい、定期的に通院しています','G:当日順番受付（定期受診の方）'],['いいえ（それ以外のすべての方）','G:当日順番受付（一般）']]},
+ later:{q:'どのような受診ですか',opts:[['症状がある','sym','発熱・腹痛・めまい など'],'症状がない方はこちら',['専門の検査Aの予約・相談','exA'],['専門の検査Bの相談','G:専門の検査Bの相談の予約'],['健診で異常を指摘された','hist'],['ワクチン','vac'],['健康診断を受けたい','chk'],['どれにも当てはまらない','none']]},
+ sym:{q:'発熱はありますか',opts:[['発熱がある','G:発熱の方の予約'],['発熱はない','hist']]},
+ exA:{q:'どれにしますか',opts:[['検査の予約（種類1）','G:専門の検査A（種類1）の予約'],['検査の予約（種類2）','G:専門の検査A（種類2）の予約'],['検査の前の診察','G:検査の前の診察の予約']]},
+ vac:{q:'どのワクチンですか',hint:'名前を選ぶと、そのワクチンの予約へ進みます。',opts:[['インフルエンザ','G:インフルエンザワクチンの予約'],['新型コロナ','G:新型コロナワクチンの予約'],['肺炎球菌','G:肺炎球菌ワクチンの予約'],['帯状疱疹','G:帯状疱疹ワクチンの予約'],['上のどれでもない（その他）','G:その他のワクチンの予約']]},
+ chk:{q:'どの健康診断ですか',opts:[['市の特定健診・後期高齢者健診','G:市の健診の予約'],['会社の健診・雇入れ時の健診','G:会社の健診の予約'],['そのほかの健診','G:そのほかの健診の予約']]},
+ none:{q:'だいじょうぶです',hint:'こまかい内容は、予約のときの問診に書いていただければ伝わります。難しく考えずに進んでください。',opts:[['次へ進む','hist']]},
+ hist:{q:'前回の受診はいつですか',opts:[['はじめて、または1年以上受診していない','G:初診・久しぶりの方の予約'],['定期的に通院している','doc']]},
+ doc:{q:'担当の医師を選んでください',opts:[['医師A','G:医師Aの再診の予約'],['医師B','G:医師Bの再診の予約'],['決まっていない・分からない','G:初診・久しぶりの方の予約']]}
+};
+const NOTES={
+ '専門の検査A（種類1）の予約':['検査の前の晩9時から、食事はとらないでください（見本）','WEBの予約は、検査日の3日前までです。それより近い日は、お電話でご相談ください（見本）'],
+ '専門の検査A（種類2）の予約':['前日から、食事の内容に制限があります（見本）','WEBの予約は、検査日の7日前までです（見本）'],
+ '市の健診の予約':['健診の当日の朝は、食事をとらないでください（見本）','WEBの予約は、前日までです（見本）'],
+ '会社の健診の予約':['会社から渡された書類を、当日お持ちください（見本）','WEBの予約は、前日までです（見本）']
+};
+const KW=[[/インフル/,'インフルエンザワクチンの予約'],[/コロナ/,'新型コロナワクチンの予約'],[/帯状|ほうしん/,'帯状疱疹ワクチンの予約'],[/肺炎/,'肺炎球菌ワクチンの予約'],[/健診|健康診断|けんしん/,'市の健診の予約'],[/熱|発熱/,'発熱の方の予約']];
+const $=id=>document.getElementById(id),app=$('app'),bk=$('bk'),sheet=$('sheet');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function render(){
+  const cur=hist[hist.length-1]||'start';bk.hidden=!hist.length;let h='';
+  if(typeof cur==='object'){const nt=NOTES[cur.goal];
+    h=`<p class="q">この予約へ進みます</p><div class="goal"><div class="k">予約のメニュー</div><div class="m">${esc(cur.goal)}</div><p class="hint">次の画面で、日にちと時間帯を選びます。空きがないときは、お電話か、一度受診してご相談ください。</p></div>`+
+      (nt?`<div class="chk"><p class="t">予約の前に、ご確認ください</p><ul>${nt.map(x=>`<li>${esc(x)}</li>`).join('')}</ul><label><input type="checkbox" id="ok">確認しました</label></div>`:'')+
+      `<button class="go" id="go" type="button"${nt?' disabled':''}>予約のページを開く</button><div class="toast" id="toast"></div>`;
+  }else{const n=F[cur];h=`<p class="q">${n.q}</p>`+(n.hint?`<p class="hint">${n.hint}</p>`:'');
+    if(n.build)h+=n.build();
+    else{h+=n.opts.map(o=>typeof o==='string'?`<div class="sep">${o}</div>`:`<button class="opt" data-go="${esc(o[1])}">${esc(o[0])}${o[2]?`<small>${esc(o[2])}</small>`:''}</button>`).join('');if(n.sos)h+=SOS;}
+    if(hist.length)h+=`<button class="back2" type="button" data-back>前の質問に戻る</button>`;}
+  app.innerHTML=`<div class="screen">${h}<p class="tel">迷ったときは、お電話か窓口でご相談ください</p></div>`;app.scrollTop=0;
+}
+const go=to=>{hist.push(to.startsWith('G:')?{goal:to.slice(2)}:to);render();};
+app.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.go)return go(b.dataset.go);
+  if(b.hasAttribute('data-back')){hist.pop();return render();}
+  if(b.id==='go')$('toast').textContent='見本のため、予約システムには進みません';
+  if(b.dataset.yes)go('G:'+b.dataset.yes);
+  if(b.hasAttribute('data-no')){$('cand').innerHTML='';$('kw').value='';}
+});
+app.addEventListener('change',e=>{if(e.target.id==='ok')$('go').disabled=!e.target.checked;});
+app.addEventListener('input',e=>{if(e.target.id!=='kw')return;
+  const v=e.target.value.trim(),hit=v&&KW.find(k=>k[0].test(v));
+  $('cand').innerHTML=!v?'':hit?`<div class="cand"><p>「${esc(hit[1])}」で合っていますか</p><div class="row"><button class="yes" type="button" data-yes="${esc(hit[1])}">はい</button><button class="nob" type="button" data-no>いいえ</button></div></div>`:`<div class="cand"><p>見つかりませんでした。上の質問から選んでください。</p></div>`;
+});
+bk.onclick=()=>{hist.pop();render();};
+const close=()=>{sheet.classList.remove('open');document.body.style.overflow='';};
+$('cl').onclick=close;sheet.addEventListener('click',e=>{if(e.target===sheet)close();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{hist=[];render();sheet.classList.add('open');document.body.style.overflow='hidden';}));
+function setNow(){const s=ST[status],n=$('now');n.className='now '+s.c;$('nowT').textContent=s.t;$('nowN').textContent=s.n;}
+$('sw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;status=b.dataset.s;
+  document.querySelectorAll('#sw button').forEach(x=>x.setAttribute('aria-pressed',x===b));setNow();});
+setNow();render();
+}
+</script>
+</body>
+</html>
