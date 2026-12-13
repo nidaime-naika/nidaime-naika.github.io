@@ -65,6 +65,12 @@ button{font:inherit;color:inherit}
 .toast{font-size:14px;color:var(--sub);text-align:center;min-height:1.6em}
 .tel{font-size:13px;color:var(--sub);text-align:center;margin:8px 0 0}
 .opt.s-before{border-color:var(--bef)}.s-before .st{color:var(--bef);background:light-dark(#fdeedd,#33220f)}
+.chk{border:2px solid var(--red);border-radius:14px;padding:12px;background:light-dark(#fdeceb,#2a1514)}
+.chk .t{font-weight:700;color:var(--red);font-size:15px;margin:0 0 6px}
+.chk ul{margin:0 0 8px;padding-left:1.2em;font-size:14px;line-height:1.6}
+.chk label{display:flex;gap:8px;align-items:center;font-weight:700;font-size:15px;min-height:44px;cursor:pointer}
+.chk input{width:22px;height:22px}
+.go:disabled{opacity:.4;cursor:not-allowed}
 .mark{font-size:12px;color:var(--sub);text-align:center;padding:8px 12px 14px;border-top:1px solid var(--line)}
 </style>
 <div class="wrap">
@@ -121,6 +127,12 @@ const F={
  hist:{q:'前回の受診はいつですか',opts:[['はじめて、または1年以上受診していない','G:初診・久しぶりの方の予約'],['定期的に通院している','doc']]},
  doc:{q:'担当の医師を選んでください',opts:[['医師A','G:医師Aの再診の予約'],['医師B','G:医師Bの再診の予約'],['決まっていない・分からない','G:初診・久しぶりの方の予約']]}
 };
+const NOTES={
+ '専門の検査A（種類1）の予約':['検査の前の晩9時から、食事はとらないでください（見本）','WEBの予約は、検査日の3日前までです。それより近い日は、お電話でご相談ください（見本）'],
+ '専門の検査A（種類2）の予約':['前日から、食事の内容に制限があります（見本）','WEBの予約は、検査日の7日前までです（見本）'],
+ '市の健診の予約':['健診の当日の朝は、食事をとらないでください（見本）','WEBの予約は、前日までです（見本）'],
+ '会社の健診の予約':['会社から渡された書類を、当日お持ちください（見本）','WEBの予約は、前日までです（見本）']
+};
 const KW=[[/インフル/,'インフルエンザワクチンの予約'],[/コロナ/,'新型コロナワクチンの予約'],[/帯状|ほうしん/,'帯状疱疹ワクチンの予約'],[/肺炎/,'肺炎球菌ワクチンの予約'],[/健診|健康診断|けんしん/,'市の健診の予約'],[/熱|発熱/,'発熱の方の予約']];
 const app=document.getElementById('app'),bk=document.getElementById('bk');
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -128,7 +140,7 @@ function render(){
   const cur=hist[hist.length-1]||'start';bk.hidden=!hist.length;
   let h='';
   if(typeof cur==='object'){
-    h=`<p class="q">この予約へ進みます</p><div class="goal"><div class="k">予約のメニュー</div><div class="m">${esc(cur.goal)}</div><p class="hint">次の画面で、日にちと時間帯を選びます。空きがないときは、お電話か、一度受診してご相談ください。</p></div><button class="go" id="go" type="button">予約のページを開く</button><div class="toast" id="toast"></div>`;
+    h=`<p class="q">この予約へ進みます</p><div class="goal"><div class="k">予約のメニュー</div><div class="m">${esc(cur.goal)}</div><p class="hint">次の画面で、日にちと時間帯を選びます。空きがないときは、お電話か、一度受診してご相談ください。</p></div>${NOTES[cur.goal]?`<div class="chk"><p class="t">予約の前に、ご確認ください</p><ul>${NOTES[cur.goal].map(x=>`<li>${esc(x)}</li>`).join('')}</ul><label><input type="checkbox" id="ok">確認しました</label></div>`:''}<button class="go" id="go" type="button"${NOTES[cur.goal]?' disabled':''}>予約のページを開く</button><div class="toast" id="toast"></div>`;
   }else{
     const n=F[cur];h=`<p class="q">${n.q}</p>`+(n.hint?`<p class="hint">${n.hint}</p>`:'');
     if(n.build)h+=n.build();
@@ -152,6 +164,7 @@ app.addEventListener('click',e=>{
   if(b.dataset.yes){go('G:'+b.dataset.yes,'ことばで探す：'+b.dataset.yes);}
   if(b.dataset.no!==undefined){document.getElementById('cand').innerHTML='';document.getElementById('kw').value='';}
 });
+app.addEventListener('change',e=>{if(e.target.id==='ok')document.getElementById('go').disabled=!e.target.checked;});
 app.addEventListener('input',e=>{
   if(e.target.id!=='kw')return;
   const v=e.target.value.trim(),hit=v&&KW.find(k=>k[0].test(v)),c=document.getElementById('cand');
